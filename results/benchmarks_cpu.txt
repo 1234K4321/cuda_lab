@@ -1,0 +1,12 @@
+Single-op Benchmarks (CPU)
+==========================
+Bias+GELU baseline: 4.011 ms | fused: 6.713 ms | speedup: 0.60x
+RMSNorm+Residual baseline: 0.839 ms | fused: 0.835 ms | speedup: 1.00x
+
+End-to-end Tiny LLM benchmark (3 steps)
+=======================================
+Tokens/sec: 32645.5 | Elapsed: 0.05 s
+
+Profiler excerpt (CPU)
+======================
+See scripts/profile_kernels.py output for operator hot spots. Top ops: aten::mul, aten::add, aten::gelu.
